@@ -15,7 +15,6 @@ size_t safe_input(char *symb) {
   symb[i] = '\0';
   return i;
 }
-// void print_symbols_info(int* map, size_t size)
 int main() {
   char input[MAX_LENGTH_STRING];
 
