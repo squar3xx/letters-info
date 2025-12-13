@@ -1,15 +1,10 @@
 #include <stddef.h>
 #include <stdio.h>
-#include <string.h>
 
 #define ASCII_MAX 256
-#define MAX_LENGTH_STRING 10000
 
-int main() {
-  char output[MAX_LENGTH_STRING];
-  size_t size_string = strlen(output);
-  
-  FILE* file_text = fopen("/home/squar3xx/file.txt", "r");
+int main() { 
+  FILE* file_text = fopen("/home/squar3xx/Documents/1342-0.txt", "r");
 
   int map[ASCII_MAX] = {0};
   int i = 0;
@@ -22,16 +17,19 @@ int main() {
   fclose(file_text);
 
   i = 0;
+  
+  FILE* file_input = fopen("file_result.txt", "w");
 
   for (; i < ASCII_MAX; i++) {
     if (map[i] > 0 && i != '\n') {
-      printf("The symbol - \"%c\". ", (char)i);
-      printf("His frequency in string - %d\n", map[i]);
+      fprintf(file_input, "The symbol - \"%c\". ", (char)i);
+      fprintf(file_input, "His frequency in string - %d\n", map[i]);
     } else if (map[i] > 0 && i == '\n') {
-      printf("The symbol - \"\\n\". ");
-      printf("His frequency in stirng - %d\n", map[i]);
+      fprintf(file_input, "The symbol - \"\\n\". ");
+      fprintf(file_input, "His frequency in string - %d\n", map[i]);
     }
   }
+  fclose(file_input);
 
   return 0;
 }
