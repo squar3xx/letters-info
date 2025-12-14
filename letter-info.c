@@ -2,15 +2,22 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <errno.h>
 
 #define ASCII_MAX 256
-#define MAX_PATH_LENGTH 50
+#define MAX_PATH_LENGTH 100
 
 int main() {
-  char* user_path = (char*)malloc(sizeof(char) * 50);
+  char* user_path = (char*)malloc(sizeof(char) * MAX_PATH_LENGTH);
   if (user_path == NULL) return 0;
   puts("Enter a path to your file");
   fgets(user_path, MAX_PATH_LENGTH, stdin);
+
+  if (user_path == NULL) {
+    printf("errno: %d", errno);
+    perror(user_path);
+    return 0;
+  }
 
   user_path[strcspn(user_path, "\n")] = '\0';
 
