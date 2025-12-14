@@ -1,10 +1,21 @@
 #include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #define ASCII_MAX 256
+#define MAX_PATH_LENGTH 50
 
-int main() { 
-  FILE* file_text = fopen("/home/squar3xx/Documents/1342-0.txt", "r");
+int main() {
+  char* user_path = (char*)malloc(sizeof(char) * 50);
+  if (user_path == NULL) return 0;
+  puts("Enter a path to your file");
+  fgets(user_path, MAX_PATH_LENGTH, stdin);
+
+  user_path[strcspn(user_path, "\n")] = '\0';
+
+  FILE* file_text = fopen(user_path, "r");
+  if (NULL == file_text) return 0;
 
   int map[ASCII_MAX] = {0};
   int i = 0;
@@ -15,11 +26,12 @@ int main() {
     i++;
   }
   fclose(file_text);
+  free(user_path);
 
   i = 0;
   
   FILE* file_input = fopen("file_result.txt", "w");
-
+  
   for (; i < ASCII_MAX; i++) {
     if (map[i] > 0 && i != '\n') {
       fprintf(file_input, "The symbol - \"%c\". ", (char)i);
