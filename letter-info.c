@@ -13,16 +13,14 @@ int main() {
   puts("Enter a path to your file");
   fgets(user_path, MAX_PATH_LENGTH, stdin);
 
-  if (user_path == NULL) {
-    printf("errno: %d", errno);
-    perror(user_path);
-    return 0;
-  }
-
   user_path[strcspn(user_path, "\n")] = '\0';
 
   FILE* file_text = fopen(user_path, "r");
-  if (NULL == file_text) return 0;
+  if (NULL == file_text) {
+    printf("errno: %d ", errno);
+    perror(user_path);
+    return 0;
+  }
 
   int map[ASCII_MAX] = {0};
   int i = 0;
