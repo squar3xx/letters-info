@@ -1,2 +1,2 @@
-# letters-info
-This program reads your string and return info about each letter
+# text-parser
+A minimal text file analyzer written in C. Counts character frequency.
